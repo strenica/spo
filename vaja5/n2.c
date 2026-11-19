@@ -56,7 +56,7 @@ int main() {
     pid_t pid;
 
     while (1) {
-        printf("> ");
+        printf("n2: ");
         fflush(stdout);
 
         if (fgets(ukaz, sizeof(ukaz), stdin) == NULL) {
@@ -88,7 +88,6 @@ int main() {
         }
 
         pid = fork();
-
         if (pid == 0) {
             execvp(args[0], args);
             perror(args[0]);

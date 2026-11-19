@@ -9,7 +9,7 @@ int main() {
     pid_t pid;
 
     while (1) {
-        printf("> ");
+        printf("n1: ");
         fflush(stdout);
 
         if (fgets(ukaz, sizeof(ukaz), stdin) == NULL) {
