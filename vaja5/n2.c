@@ -7,26 +7,28 @@
 
 void parse(char *niz_ukaz, char *args[]) {
     int i = 0;
-    char *p = niz_ukaz;
+    int j = 0;
 
-    while (*p != '\0' && i < MAX_ARGS - 1) {
-        while (*p == ' ') {
-            p++;
+    while (niz_ukaz[j] != '\0' && i < MAX_ARGS - 1) {
+
+        while (niz_ukaz[j] == ' ') {
+            j++;
         }
-        if (*p == '\0') {
+
+        if (niz_ukaz[j] == '\0') {
             break;
         }
 
-        args[i] = p;
+        args[i] = &niz_ukaz[j];
         i++;
 
-        while (*p != '\0' && *p != ' ') {
-            p++;
+        while (niz_ukaz[j] != '\0' && niz_ukaz[j] != ' ') {
+            j++;
         }
 
-        if (*p == ' ') {
-            *p = '\0';
-            p++;
+        if (niz_ukaz[j] == ' ') {
+            niz_ukaz[j] = '\0';
+            j++;
         }
     }
 
@@ -93,8 +95,6 @@ int main() {
             return 1;
         } else if (pid > 0) {
             wait(NULL);
-        } else {
-            perror("fork");
         }
     }
 

@@ -33,8 +33,6 @@ int main() {
             return 1;
         } else if (pid > 0) {
             wait(NULL);
-        } else {
-            perror("fork");
         }
     }
 
