@@ -46,7 +46,6 @@ void *nit(void *podatek)
         Zs = Zs + z;
         Ps = Ps + P;
 
-        printf("nit %lu: blok %d poskusov, %d zadetkov -> Ps=%lld\n", (unsigned long)pthread_self(), P, z, Ps);
 
         if (Ps >= Ps_MAX) {
             konec = 1;
